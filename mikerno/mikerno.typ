@@ -1,0 +1,209 @@
+// MiKerno — «mi» + «kerno»: cifereca kernsemo en heksagona procesoro.
+// La cirkvitoj eliras el la kerno; la geometria «mi» estas desegnita per strekoj.
+#set page(width: 512pt, height: 512pt, margin: 0pt, fill: none)
+
+#let heksagono(centro_x, centro_y, radiuso) = {
+  let punktoj = ()
+  for indekso in range(6) {
+    let angulo = indekso * 60deg
+    punktoj.push((
+      centro_x + radiuso * calc.cos(angulo),
+      centro_y + radiuso * calc.sin(angulo),
+    ))
+  }
+  punktoj
+}
+
+#let mikerno = block(
+  width: 512pt,
+  height: 512pt,
+  radius: 112pt,
+  clip: true,
+  fill: gradient.linear(
+    rgb("#041a18"),
+    rgb("#0c342e"),
+    rgb("#041615"),
+    angle: 155deg,
+  ),
+)[
+  // Verda brilo malantaŭ la kerno
+  #place(
+    top + left,
+    dx: 256pt - 205pt,
+    dy: 256pt - 205pt,
+    circle(
+      radius: 205pt,
+      fill: gradient.radial(
+        rgb("#5eead4").transparentize(68%),
+        rgb("#5eead4").transparentize(100%),
+        center: (50%, 50%),
+        radius: 55%,
+      ),
+    ),
+  )
+
+  // Subtila granda heksagona krado
+  #let granda_krado = heksagono(256pt, 256pt, 220pt)
+  #place(
+    top + left,
+    dx: 0pt,
+    dy: 0pt,
+    polygon(
+      fill: none,
+      stroke: (paint: rgb("#6fe3c1").transparentize(86%), thickness: 3pt),
+      ..granda_krado,
+    ),
+  )
+
+  // Cirkvitaj kondukiloj ĉirkaŭ la procesoro
+  #let kerno_radiuso = 154pt
+  #let apotemo = kerno_radiuso * calc.sqrt(3) / 2
+  #for indekso in range(6) {
+    let angulo = (30 + indekso * 60) * 1deg
+    let direkto = (calc.cos(angulo), calc.sin(angulo))
+    let tangento = (-calc.sin(angulo), calc.cos(angulo))
+    let starto = (
+      256pt + direkto.at(0) * (apotemo - 4pt),
+      256pt + direkto.at(1) * (apotemo - 4pt),
+    )
+    let kurbo_1 = (
+      256pt + direkto.at(0) * (apotemo + 32pt),
+      256pt + direkto.at(1) * (apotemo + 32pt),
+    )
+    let kurbo_2 = (
+      kurbo_1.at(0) + tangento.at(0) * 34pt,
+      kurbo_1.at(1) + tangento.at(1) * 34pt,
+    )
+    // Kondukilo
+    place(
+      top + left,
+      dx: 0pt,
+      dy: 0pt,
+      curve(
+        fill: none,
+        stroke: (
+          paint: rgb("#5eead4").transparentize(20%),
+          thickness: 6pt,
+          cap: "round",
+          join: "round",
+        ),
+        curve.move(starto),
+        curve.line(kurbo_1),
+        curve.line(kurbo_2),
+      ),
+    )
+    // Kontakta punkto
+    place(
+      top + left,
+      dx: kurbo_2.at(0) - 15pt,
+      dy: kurbo_2.at(1) - 15pt,
+      circle(
+        radius: 15pt,
+        fill: rgb("#0a2a26"),
+        stroke: (paint: rgb("#ffd166").transparentize(35%), thickness: 3pt),
+      ),
+    )
+    place(
+      top + left,
+      dx: kurbo_2.at(0) - 8pt,
+      dy: kurbo_2.at(1) - 8pt,
+      circle(radius: 8pt, fill: rgb("#ffd166")),
+    )
+  }
+
+  // La heksagona procesoro
+  #let kerno_punktoj = heksagono(256pt, 256pt, kerno_radiuso)
+  #place(
+    top + left,
+    dx: 0pt,
+    dy: 0pt,
+    polygon(
+      fill: none,
+      stroke: (paint: rgb("#5eead4").transparentize(78%), thickness: 26pt, join: "round"),
+      ..kerno_punktoj,
+    ),
+  )
+  #place(
+    top + left,
+    dx: 0pt,
+    dy: 0pt,
+    polygon(
+      fill: gradient.linear(
+        rgb("#0e3b34"),
+        rgb("#07211f"),
+        rgb("#041514"),
+        angle: 150deg,
+      ),
+      stroke: (
+        paint: gradient.linear(
+          rgb("#ffd166"),
+          rgb("#6fe3c1"),
+          rgb("#3cc8b0"),
+          angle: 135deg,
+        ),
+        thickness: 11pt,
+        join: "round",
+      ),
+      ..kerno_punktoj,
+    ),
+  )
+  // Interna heksagona skizo
+  #place(
+    top + left,
+    dx: 0pt,
+    dy: 0pt,
+    polygon(
+      fill: none,
+      stroke: (paint: rgb("#8af0cf").transparentize(72%), thickness: 3pt),
+      ..heksagono(256pt, 256pt, 133pt),
+    ),
+  )
+
+  // Geometria «mi» en la kerno
+  #let inko = rgb("#e8fff5")
+  #let streko = (paint: inko, thickness: 22pt, cap: "round", join: "round")
+  #place(
+    top + left,
+    dx: 0pt,
+    dy: 0pt,
+    curve(
+      fill: none,
+      stroke: streko,
+      curve.move((184pt, 322pt)),
+      curve.line((184pt, 254pt)),
+      curve.cubic((184pt, 227pt), (228pt, 227pt), (228pt, 254pt)),
+      curve.line((228pt, 322pt)),
+    ),
+  )
+  #place(
+    top + left,
+    dx: 0pt,
+    dy: 0pt,
+    curve(
+      fill: none,
+      stroke: streko,
+      curve.move((228pt, 254pt)),
+      curve.cubic((228pt, 227pt), (272pt, 227pt), (272pt, 254pt)),
+      curve.line((272pt, 322pt)),
+    ),
+  )
+  #place(
+    top + left,
+    dx: 0pt,
+    dy: 0pt,
+    curve(
+      fill: none,
+      stroke: streko,
+      curve.move((328pt, 248pt)),
+      curve.line((328pt, 322pt)),
+    ),
+  )
+  #place(
+    top + left,
+    dx: 328pt - 13pt,
+    dy: 204pt - 13pt,
+    circle(radius: 13pt, fill: rgb("#ffd166")),
+  )
+]
+
+#place(top + left, mikerno)
