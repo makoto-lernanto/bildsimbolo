@@ -1,5 +1,5 @@
 // MiKerno — «mi» + «kerno»: cifereca kernsemo en heksagona procesoro.
-// La cirkvitoj eliras el la kerno; la geometria «mi» estas desegnita per strekoj.
+// La cirkvitoj eliras el la kerno; en la centro staras la geometria vorto «mia» («mia» en Esperanto = «my»).
 #set page(width: 512pt, height: 512pt, margin: 0pt, fill: none)
 
 #let heksagono(centro_x, centro_y, radiuso) = {
@@ -159,9 +159,10 @@
     ),
   )
 
-  // Geometria «mi» en la kerno
+  // Geometria vorto «mia» (esperante «mia» = «my») en la kerno
   #let inko = rgb("#e8fff5")
-  #let streko = (paint: inko, thickness: 22pt, cap: "round", join: "round")
+  #let streko = (paint: inko, thickness: 15pt, cap: "round", join: "round")
+  // m
   #place(
     top + left,
     dx: 0pt,
@@ -169,10 +170,10 @@
     curve(
       fill: none,
       stroke: streko,
-      curve.move((184pt, 322pt)),
-      curve.line((184pt, 254pt)),
-      curve.cubic((184pt, 227pt), (228pt, 227pt), (228pt, 254pt)),
-      curve.line((228pt, 322pt)),
+      curve.move((181.4pt, 302.8pt)),
+      curve.line((181.4pt, 252.7pt)),
+      curve.cubic((181.4pt, 238.0pt), (207.6pt, 238.0pt), (207.6pt, 252.7pt)),
+      curve.line((207.6pt, 302.8pt)),
     ),
   )
   #place(
@@ -182,9 +183,47 @@
     curve(
       fill: none,
       stroke: streko,
-      curve.move((228pt, 254pt)),
-      curve.cubic((228pt, 227pt), (272pt, 227pt), (272pt, 254pt)),
-      curve.line((272pt, 322pt)),
+      curve.move((207.6pt, 252.7pt)),
+      curve.cubic((207.6pt, 238.0pt), (233.9pt, 238.0pt), (233.9pt, 252.7pt)),
+      curve.line((233.9pt, 302.8pt)),
+    ),
+  )
+  // i
+  #place(
+    top + left,
+    dx: 0pt,
+    dy: 0pt,
+    curve(
+      fill: none,
+      stroke: streko,
+      curve.move((262.6pt, 242.1pt)),
+      curve.line((262.6pt, 302.8pt)),
+    ),
+  )
+  #place(
+    top + left,
+    dx: 262.6pt - 8.2pt,
+    dy: 210.1pt - 8.2pt,
+    circle(radius: 8.2pt, fill: inko),
+  )
+  // a
+  #let a_cx = 310.9pt
+  #let a_cy = 272.4pt
+  #let a_rx = 20.5pt
+  #let a_ry = 30.3pt
+  #let k = 0.5523
+  #place(
+    top + left,
+    dx: 0pt,
+    dy: 0pt,
+    curve(
+      fill: none,
+      stroke: streko,
+      curve.move((a_cx, a_cy - a_ry)),
+      curve.cubic((a_cx + a_rx * k, a_cy - a_ry), (a_cx + a_rx, a_cy - a_ry * k), (a_cx + a_rx, a_cy)),
+      curve.cubic((a_cx + a_rx, a_cy + a_ry * k), (a_cx + a_rx * k, a_cy + a_ry), (a_cx, a_cy + a_ry)),
+      curve.cubic((a_cx - a_rx * k, a_cy + a_ry), (a_cx - a_rx, a_cy + a_ry * k), (a_cx - a_rx, a_cy)),
+      curve.cubic((a_cx - a_rx, a_cy - a_ry * k), (a_cx - a_rx * k, a_cy - a_ry), (a_cx, a_cy - a_ry)),
     ),
   )
   #place(
@@ -194,16 +233,11 @@
     curve(
       fill: none,
       stroke: streko,
-      curve.move((328pt, 248pt)),
-      curve.line((328pt, 322pt)),
+      curve.move((331.4pt, 242.1pt)),
+      curve.line((331.4pt, 302.8pt)),
     ),
   )
-  #place(
-    top + left,
-    dx: 328pt - 13pt,
-    dy: 204pt - 13pt,
-    circle(radius: 13pt, fill: rgb("#ffd166")),
-  )
+
 ]
 
 #place(top + left, mikerno)
