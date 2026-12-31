@@ -1,5 +1,5 @@
 // MiKerno — «mi» + «kerno»: cifereca kernsemo en heksagona procesoro.
-// La cirkvitoj eliras el la kerno; en la centro staras la geometria vorto «mia» («mia» en Esperanto = «my»).
+// La cirkvitoj eliras el la kerno; en la centro staras la geometria vorto «mia» («my»), kies punkto estas la brilanta verda stelo de Esperanto.
 #set page(width: 512pt, height: 512pt, margin: 0pt, fill: none)
 
 #let heksagono(centro_x, centro_y, radiuso) = {
@@ -200,11 +200,63 @@
       curve.line((262.6pt, 302.8pt)),
     ),
   )
+  // La verda stelo de Esperanto kiel punkto super la «i»
+  #let stelo(centro_x, centro_y, ekstera, interna) = {
+    let punktoj = ()
+    for indekso in range(10) {
+      let angulo = (-90 + indekso * 36) * 1deg
+      let radiuso = if calc.rem(indekso, 2) == 0 { ekstera } else { interna }
+      punktoj.push((
+        centro_x + radiuso * calc.cos(angulo),
+        centro_y + radiuso * calc.sin(angulo),
+      ))
+    }
+    punktoj
+  }
+  // Verda brilo de la stelo
   #place(
     top + left,
-    dx: 262.6pt - 8.2pt,
-    dy: 210.1pt - 8.2pt,
-    circle(radius: 8.2pt, fill: inko),
+    dx: 262.6pt - 34pt,
+    dy: 210.1pt - 34pt,
+    circle(
+      radius: 34pt,
+      fill: gradient.radial(
+        rgb("#86efac").transparentize(30%),
+        rgb("#22c55e").transparentize(100%),
+        center: (50%, 50%),
+        radius: 55%,
+      ),
+    ),
+  )
+  #place(
+    top + left,
+    dx: 262.6pt - 18pt,
+    dy: 210.1pt - 18pt,
+    circle(
+      radius: 18pt,
+      fill: gradient.radial(
+        rgb("#bbf7d0").transparentize(45%),
+        rgb("#4ade80").transparentize(100%),
+        center: (50%, 50%),
+        radius: 55%,
+      ),
+    ),
+  )
+  // La stelo mem
+  #place(
+    top + left,
+    dx: 0pt,
+    dy: 0pt,
+    polygon(
+      fill: gradient.linear(
+        rgb("#f0fff7"),
+        rgb("#86efac"),
+        rgb("#22c55e"),
+        angle: 145deg,
+      ),
+      stroke: (paint: rgb("#d1fae5").transparentize(20%), thickness: 1.5pt, join: "round"),
+      ..stelo(262.6pt, 210.1pt, 15.5pt, 6.4pt),
+    ),
   )
   // a
   #let a_cx = 310.9pt
